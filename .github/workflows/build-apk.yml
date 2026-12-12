@@ -10,6 +10,11 @@ jobs:
       - uses: actions/checkout@v4
       - name: Unzip project
         run: unzip -o -q ai-youtube-uploader.zip
+      - name: Fix name clash
+        run: |
+          D=app/src/main/java/com/rajababu/aiyoutubeuploader
+          sed -i 's/fun setLanguage/fun updateLanguage/; s/fun setNotifications/fun updateNotifications/; s/fun setAnimations/fun updateAnimations/' $D/AppViewModel.kt
+          sed -i 's/vm\.setLanguage(/vm.updateLanguage(/g; s/vm\.setNotifications(/vm.updateNotifications(/g; s/vm\.setAnimations(/vm.updateAnimations(/g' $D/Screens.kt
       - uses: actions/setup-java@v4
         with:
           distribution: temurin
